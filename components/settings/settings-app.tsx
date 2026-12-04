@@ -13,6 +13,7 @@ import { getAssignments, isUnlocked, lockVault, resetVault, setAssignments, subs
 import { UnlockForm } from "@/components/shell/vault-gate";
 import { Field, inputCls } from "@/components/editor/controls";
 import { ConnectorForm } from "./connector-form";
+import { ApiKeysCard } from "./api-keys-card";
 import { IS_STATIC } from "@/lib/runtime";
 
 export function SettingsApp() {
@@ -41,6 +42,7 @@ export function SettingsApp() {
           <ServerOnlyList />
         </>
       )}
+      {!IS_STATIC ? <ApiKeysCard /> : null}
     </div>
   );
 }

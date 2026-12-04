@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   },
   serverExternalPackages: ["@resvg/resvg-js", "better-sqlite3", "ffmpeg-static", "satori"],
   outputFileTracingIncludes: {
-    "/api/**": ["./public/fonts/**", "./node_modules/ffmpeg-static/**"],
+    "/api/**": ["./public/fonts/**", "./node_modules/ffmpeg-static/**", "./drizzle/**"],
   },
   turbopack: {
     rules: {

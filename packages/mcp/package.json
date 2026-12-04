@@ -1,0 +1,20 @@
+{
+  "name": "postframe-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for PostFrame: render X posts as images, carousels and videos, translate them and write captions from Claude, Cursor or any MCP client.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "postframe-mcp": "dist/cli.js" },
+  "main": "dist/server.js",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.0.0"
+  },
+  "engines": { "node": ">=20" }
+}

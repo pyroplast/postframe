@@ -13,7 +13,9 @@
     "test:e2e": "playwright test",
     "build:static": "node scripts/build-static.mjs",
     "db:generate": "drizzle-kit generate",
-    "postinstall": "node scripts/copy-wasm.mjs"
+    "postinstall": "node scripts/copy-wasm.mjs",
+    "api-key": "tsx --tsconfig tsconfig.json scripts/api-key.ts",
+    "mcp:build": "npm run build -w postframe-mcp"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.114",
@@ -74,5 +76,8 @@
     "vitest": "^5.1.2"
   },
   "description": "Turn public X posts into images, carousels, PDFs and videos. Bring your own model.",
-  "license": "MIT"
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ]
 }

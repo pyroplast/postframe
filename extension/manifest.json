@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "PostFrame",
+  "version": "0.1.0",
+  "description": "Open any X post in your PostFrame to turn it into an image, carousel or video.",
+  "permissions": ["storage", "contextMenus"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*", "https://mobile.x.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": { "default_title": "PostFrame", "default_popup": "options.html" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "PostFrame: post link → image + captions",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "postframe", "responseMode": "responseNode", "options": {} },
+      "id": "a1f0c7f2-0001-4c1e-9a10-000000000001",
+      "name": "Webhook (send {\"url\": \"https://x.com/…/status/…\"})",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "postframe"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.POSTFRAME_URL || 'http://localhost:3000' }}/api/v1/render",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.body.url, size: '1080x1350', format: 'png' }) }}",
+        "options": { "response": { "response": { "responseFormat": "file", "outputPropertyName": "image" } } }
+      },
+      "id": "a1f0c7f2-0001-4c1e-9a10-000000000002",
+      "name": "Render image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 0],
+      "credentials": { "httpHeaderAuth": { "name": "PostFrame API key" } }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.POSTFRAME_URL || 'http://localhost:3000') + '/api/v1/post/' + encodeURIComponent($('Webhook (send {\"url\": \"https://x.com/…/status/…\"})').item.json.body.url) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "a1f0c7f2-0001-4c1e-9a10-000000000003",
+      "name": "Get post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 0],
+      "credentials": { "httpHeaderAuth": { "name": "PostFrame API key" } }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.POSTFRAME_URL || 'http://localhost:3000' }}/api/v1/ai/caption",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ input: { text: $json.post.text, author: $json.post.author.name, handle: $json.post.author.handle, platform: 'instagram' } }) }}",
+        "options": {}
+      },
+      "id": "a1f0c7f2-0001-4c1e-9a10-000000000004",
+      "name": "Write captions (server model)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [780, 0],
+      "credentials": { "httpHeaderAuth": { "name": "PostFrame API key" } }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ captions: $json.output.variants, image: 'rendered (binary property \"image\" on the Render image node)' }) }}",
+        "options": {}
+      },
+      "id": "a1f0c7f2-0001-4c1e-9a10-000000000005",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1040, 0]
+    }
+  ],
+  "connections": {
+    "Webhook (send {\"url\": \"https://x.com/…/status/…\"})": { "main": [[{ "node": "Render image", "type": "main", "index": 0 }]] },
+    "Render image": { "main": [[{ "node": "Get post", "type": "main", "index": 0 }]] },
+    "Get post": { "main": [[{ "node": "Write captions (server model)", "type": "main", "index": 0 }]] },
+    "Write captions (server model)": { "main": [[{ "node": "Respond", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

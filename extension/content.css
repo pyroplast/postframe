@@ -1,0 +1,14 @@
+.postframe-btn {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid rgba(127, 127, 127, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 13px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0.75;
+}
+.postframe-btn:hover {
+  opacity: 1;
+}

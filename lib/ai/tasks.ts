@@ -174,7 +174,7 @@ const altTask: TaskDef<AltTextInput, { alt: string; usedVision: boolean }> = {
       const mediaType = head.slice(5).split(";")[0];
       return {
         system: ALT_TEXT_SYSTEM,
-        messages: [{ role: "user", content: [{ type: "image", image: b64, mediaType }, { type: "text", text: prompt }] }],
+        messages: [{ role: "user", content: [{ type: "file", data: b64, mediaType }, { type: "text", text: prompt }] }],
       };
     }
     return { system: ALT_TEXT_SYSTEM, messages: user(prompt) };
