@@ -1,0 +1,73 @@
+{
+  "__typename": "Tweet",
+  "_fixture": "synthetic",
+  "lang": "en",
+  "favorite_count": 1234,
+  "conversation_count": 56,
+  "created_at": "2026-11-02T10:02:00.000Z",
+  "display_text_range": [
+    0,
+    55
+  ],
+  "entities": {},
+  "id_str": "1900000000000000103",
+  "text": "2. Pick a background that fits the mood, not the brand.",
+  "user": {
+    "id_str": "1000000000000000001",
+    "name": "PostFrame Fixtures",
+    "screen_name": "pf_fixtures",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1000000000000000001/fixture_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "1900000000000000103"
+    ],
+    "editable_until_msecs": "0",
+    "edits_remaining": "5",
+    "is_edit_eligible": true
+  },
+  "news_action_type": "conversation",
+  "isEdited": false,
+  "isStaleEdit": false,
+  "in_reply_to_screen_name": "pf_fixtures",
+  "in_reply_to_status_id_str": "1900000000000000102",
+  "in_reply_to_user_id_str": "1000000000000000001",
+  "parent": {
+    "lang": "en",
+    "favorite_count": 30,
+    "conversation_count": 56,
+    "created_at": "2026-11-02T10:00:00.000Z",
+    "display_text_range": [
+      0,
+      54
+    ],
+    "entities": {},
+    "id_str": "1900000000000000102",
+    "text": "1. Keep the text readable: big font, generous padding.",
+    "user": {
+      "id_str": "1000000000000000001",
+      "name": "PostFrame Fixtures",
+      "screen_name": "pf_fixtures",
+      "is_blue_verified": true,
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1000000000000000001/fixture_normal.jpg"
+    },
+    "edit_control": {
+      "edit_tweet_ids": [
+        "1900000000000000102"
+      ],
+      "editable_until_msecs": "0",
+      "edits_remaining": "5",
+      "is_edit_eligible": true
+    },
+    "news_action_type": "conversation",
+    "isEdited": false,
+    "isStaleEdit": false,
+    "reply_count": 1,
+    "retweet_count": 2
+  }
+}

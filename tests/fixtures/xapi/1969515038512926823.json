@@ -1,0 +1,22 @@
+{
+  "_fixture": "synthetic, shaped like GET /2/tweets/:id with expansions",
+  "data": {
+    "id": "1969515038512926823",
+    "text": "Turso is an incredible technical feat. (truncated…)",
+    "note_tweet": {
+      "text": "Turso is an incredible technical feat. This long post continues well past the 280 character limit so that we can make sure the X API source returns the complete text of a long post rather than the truncated version that the public syndication endpoint gives us. It also mentions @tursodatabase and links https://t.co/abc123 for good measure.",
+      "entities": {
+        "mentions": [{ "start": 279, "end": 293, "username": "tursodatabase" }],
+        "urls": [{ "start": 304, "end": 323, "url": "https://t.co/abc123", "expanded_url": "https://turso.tech/blog", "display_url": "turso.tech/blog" }]
+      }
+    },
+    "author_id": "15540222",
+    "created_at": "2025-09-20T21:10:00.000Z",
+    "lang": "en",
+    "conversation_id": "1969515038512926823",
+    "public_metrics": { "retweet_count": 120, "reply_count": 45, "like_count": 1600, "quote_count": 12, "bookmark_count": 300, "impression_count": 250000 }
+  },
+  "includes": {
+    "users": [{ "id": "15540222", "name": "Guillermo Rauch", "username": "rauchg", "verified": true, "verified_type": "blue", "profile_image_url": "https://pbs.twimg.com/profile_images/1/x_normal.jpg" }]
+  }
+}

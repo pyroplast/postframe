@@ -1,9 +1,22 @@
 import type { NextConfig } from "next";
 
+const isStatic = process.env.POSTFRAME_STATIC === "1";
+const basePath = process.env.POSTFRAME_BASE_PATH || "";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static demo build: route handlers (route.ts) are excluded by only accepting .tsx pages.
+  pageExtensions: isStatic ? ["tsx"] : ["tsx", "ts"],
+  output: isStatic ? "export" : process.env.POSTFRAME_STANDALONE === "1" ? "standalone" : undefined,
+  basePath: basePath || undefined,
+  images: { unoptimized: true },
+  env: {
+    NEXT_PUBLIC_POSTFRAME_STATIC: isStatic ? "1" : "0",
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
+  serverExternalPackages: ["@resvg/resvg-js", "better-sqlite3", "ffmpeg-static", "satori"],
+  outputFileTracingIncludes: {
+    "/api/**": ["./public/fonts/**", "./node_modules/ffmpeg-static/**"],
+  },
   turbopack: {
     rules: {
       "*.css": {

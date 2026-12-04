@@ -1,0 +1,137 @@
+{
+  "__typename": "Tweet",
+  "_fixture": "synthetic",
+  "lang": "en",
+  "favorite_count": 1234,
+  "conversation_count": 56,
+  "created_at": "2026-11-02T10:00:00.000Z",
+  "display_text_range": [
+    0,
+    54
+  ],
+  "entities": {
+    "hashtags": [
+      {
+        "indices": [
+          37,
+          44
+        ],
+        "text": "travel"
+      }
+    ],
+    "user_mentions": [
+      {
+        "id_str": "1",
+        "indices": [
+          45,
+          52
+        ],
+        "name": "Friend",
+        "screen_name": "friend"
+      }
+    ],
+    "media": [
+      {
+        "display_url": "pic.x.com/fixture",
+        "expanded_url": "https://x.com/x",
+        "indices": [
+          55,
+          78
+        ],
+        "url": "https://t.co/fixture4im"
+      }
+    ]
+  },
+  "id_str": "1900000000000000010",
+  "text": "Four photos from the trip, in order. #travel @friend 🌄 https://t.co/fixture4im",
+  "user": {
+    "id_str": "1000000000000000001",
+    "name": "PostFrame Fixtures",
+    "screen_name": "pf_fixtures",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1000000000000000001/fixture_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "1900000000000000010"
+    ],
+    "editable_until_msecs": "0",
+    "edits_remaining": "5",
+    "is_edit_eligible": true
+  },
+  "news_action_type": "conversation",
+  "isEdited": false,
+  "isStaleEdit": false,
+  "mediaDetails": [
+    {
+      "display_url": "pic.x.com/fixture",
+      "expanded_url": "https://x.com/pf_fixtures/status/1900000000000000010/photo/1",
+      "indices": [
+        55,
+        78
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/Fixture1.jpg",
+      "original_info": {
+        "height": 1200,
+        "width": 1600,
+        "focus_rects": []
+      },
+      "type": "photo",
+      "url": "https://t.co/fixture4im",
+      "ext_alt_text": "Fixture photo 1"
+    },
+    {
+      "display_url": "pic.x.com/fixture",
+      "expanded_url": "https://x.com/pf_fixtures/status/1900000000000000010/photo/2",
+      "indices": [
+        55,
+        78
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/Fixture2.jpg",
+      "original_info": {
+        "height": 1200,
+        "width": 1600,
+        "focus_rects": []
+      },
+      "type": "photo",
+      "url": "https://t.co/fixture4im",
+      "ext_alt_text": "Fixture photo 2"
+    },
+    {
+      "display_url": "pic.x.com/fixture",
+      "expanded_url": "https://x.com/pf_fixtures/status/1900000000000000010/photo/3",
+      "indices": [
+        55,
+        78
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/Fixture3.jpg",
+      "original_info": {
+        "height": 1200,
+        "width": 1600,
+        "focus_rects": []
+      },
+      "type": "photo",
+      "url": "https://t.co/fixture4im",
+      "ext_alt_text": "Fixture photo 3"
+    },
+    {
+      "display_url": "pic.x.com/fixture",
+      "expanded_url": "https://x.com/pf_fixtures/status/1900000000000000010/photo/4",
+      "indices": [
+        55,
+        78
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/Fixture4.jpg",
+      "original_info": {
+        "height": 1200,
+        "width": 1600,
+        "focus_rects": []
+      },
+      "type": "photo",
+      "url": "https://t.co/fixture4im",
+      "ext_alt_text": "Fixture photo 4"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "__typename": "Tweet",
+  "_fixture": "synthetic",
+  "lang": "en",
+  "favorite_count": 1234,
+  "conversation_count": 56,
+  "created_at": "2026-11-02T10:00:00.000Z",
+  "display_text_range": [
+    0,
+    47
+  ],
+  "entities": {},
+  "id_str": "1900000000000000101",
+  "text": "A short thread on making good images of posts 🧵",
+  "user": {
+    "id_str": "1000000000000000001",
+    "name": "PostFrame Fixtures",
+    "screen_name": "pf_fixtures",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1000000000000000001/fixture_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "1900000000000000101"
+    ],
+    "editable_until_msecs": "0",
+    "edits_remaining": "5",
+    "is_edit_eligible": true
+  },
+  "news_action_type": "conversation",
+  "isEdited": false,
+  "isStaleEdit": false
+}
