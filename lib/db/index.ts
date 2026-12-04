@@ -2,14 +2,13 @@ import Database from "better-sqlite3";
 import { drizzle, type BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
 import { mkdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import * as schema from "./schema";
+import { dataDir } from "@/lib/server/data-dir";
 
 export type Db = BetterSQLite3Database<typeof schema>;
 
-export function dataDir(): string {
-  return resolve(process.env.DATA_DIR ?? join(process.cwd(), "data"));
-}
+export { dataDir };
 
 const g = globalThis as unknown as { __postframeDb?: Db };
 

@@ -77,3 +77,19 @@ One line per non-obvious decision, newest last.
 - The MCP server is a separate workspace package that only talks to the REST API (no shared code), so it can be published and run anywhere; images come back inline and every file is also saved to an output folder.
 - Streamable HTTP MCP runs stateless (new server per request) and binds to 127.0.0.1 by default.
 - The browser extension only opens `<PostFrame>/?url=<post link>`; it reads no page content beyond the post link and sends nothing elsewhere.
+
+## Phase 7 (responsive, PWA, static demo, deploy)
+
+- ffmpeg is installed in the app image (Debian `ffmpeg`, `FFMPEG_PATH=/usr/bin/ffmpeg`) rather than run as a separate compose service: the app runs ffmpeg as a local process, and a sidecar would need a job protocol for no benefit.
+- The Docker image uses Next's standalone output; the API-key CLI is bundled to `scripts/api-key.cjs` with esbuild because the runtime image has no TypeScript tooling.
+- `outputFileTracingExcludes` keeps `data/`, `out/` and test output out of every build, so a local database or key can never ship in an image.
+- `/api/health` reports database and ffmpeg availability for the Docker healthcheck; it exposes no configuration.
+- `API_ALLOW_LOCAL_NO_AUTH` accepts an `X-Forwarded-For` made only of loopback addresses, because Next's own production server adds the socket address.
+- An explicit `size=WxH` in the API means exact pixels: scale defaults to 1 unless `scale` is passed.
+- The service worker is hand-written (no Workbox): network-first pages, cache-first hashed assets, never caches `/api/*` or other origins. On install it precaches the editor page, its assets, the chunks those load lazily (found by scanning the JS), the resvg wasm and the Latin Inter fonts, so the editor and custom posts work offline.
+- Cached assets are matched without the query and served as new Responses, because Turbopack's worker reads its config from its own URL and a cached Response would otherwise replace that URL.
+- The static demo is the same app built with `output: "export"` and only `.tsx` page files, so route handlers drop out; a banner lists what needs a server.
+- Pages deploys through the official `actions/deploy-pages` flow, with the base path taken from `actions/configure-pages`, so it works for project pages and custom domains.
+- On Vercel the data folder defaults to `/tmp/postframe` (the only writable path); documented as non-durable.
+- Responsive checks run every page in both Playwright projects (390 px and 1440 px) and fail on any horizontal overflow.
+- The README's demo link and Deploy button use an `OWNER` placeholder because the repository isn't on GitHub yet.

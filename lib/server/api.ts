@@ -5,9 +5,18 @@ export function apiError(message: string, status = 400, headers: Record<string, 
   return Response.json({ error: message }, { status, headers: { "cache-control": "no-store", ...headers } });
 }
 
-function isLocalHost(req: Request): boolean {
+const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
+
+/**
+ * Host is localhost and every forwarded address (Next's own server adds the socket address)
+ * is loopback, so a reverse proxy relaying outside clients never counts as local.
+ */
+export function isLocalRequest(req: Request): boolean {
   const host = (req.headers.get("host") ?? "").replace(/:\d+$/, "").toLowerCase();
-  return ["localhost", "127.0.0.1", "[::1]"].includes(host) && !req.headers.get("x-forwarded-for");
+  if (!["localhost", "127.0.0.1", "[::1]"].includes(host)) return false;
+  const fwd = req.headers.get("x-forwarded-for");
+  if (!fwd) return true;
+  return fwd.split(",").every((a) => LOOPBACK.has(a.trim()));
 }
 
 /**
@@ -22,7 +31,7 @@ export function authenticate(req: Request): { ok: true; keyId: string; headers: 
     const k = verifyApiKey(raw.trim());
     if (!k) return { ok: false, response: apiError("Invalid or revoked API key.", 401, { "www-authenticate": "Bearer" }) };
     keyId = k.id;
-  } else if (process.env.API_ALLOW_LOCAL_NO_AUTH === "1" && isLocalHost(req)) {
+  } else if (process.env.API_ALLOW_LOCAL_NO_AUTH === "1" && isLocalRequest(req)) {
     keyId = "local";
   } else {
     return { ok: false, response: apiError("Missing API key. Send `Authorization: Bearer pf_…`. Create one with `npm run api-key -- create <name>`.", 401, { "www-authenticate": "Bearer" }) };

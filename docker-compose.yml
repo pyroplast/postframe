@@ -1,0 +1,20 @@
+# docker compose up --build   → http://localhost:3000
+# Create an API key:  docker compose exec app node scripts/api-key.cjs create "my-key"
+services:
+  app:
+    build: .
+    image: postframe:latest
+    ports:
+      - "${POSTFRAME_PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+      FFMPEG_PATH: /usr/bin/ffmpeg # system ffmpeg installed in the image
+    volumes:
+      - postframe-data:/data # SQLite database, history files
+    restart: unless-stopped
+
+volumes:
+  postframe-data:

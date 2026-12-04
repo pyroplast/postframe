@@ -16,13 +16,13 @@ const CURL: Record<string, string> = {
 const MCP_DESKTOP = `{
   "mcpServers": {
     "postframe": {
-      "command": "npx",
-      "args": ["-y", "postframe-mcp"],
+      "command": "node",
+      "args": ["/path/to/postframe/packages/mcp/dist/cli.js"],
       "env": { "POSTFRAME_URL": "${BASE}", "POSTFRAME_API_KEY": "pf_…" }
     }
   }
 }`;
-const MCP_CODE = `claude mcp add postframe --env POSTFRAME_URL=${BASE} --env POSTFRAME_API_KEY=pf_… -- npx -y postframe-mcp`;
+const MCP_CODE = `claude mcp add postframe --env POSTFRAME_URL=${BASE} --env POSTFRAME_API_KEY=pf_… -- node /path/to/postframe/packages/mcp/dist/cli.js`;
 
 type Op = { summary: string; operationId: string; parameters?: readonly { name: string; in: string; description?: string }[] };
 
@@ -74,14 +74,14 @@ export default function DocsPage() {
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">MCP server</h2>
         <p className="text-sm">
-          Tools: <code>render_post</code>, <code>render_thread</code>, <code>post_to_video</code>, <code>translate_post</code>, <code>write_caption</code>. They call this app&apos;s API, so set <code>POSTFRAME_URL</code> and <code>POSTFRAME_API_KEY</code>. Files are saved to <code>POSTFRAME_OUTPUT_DIR</code> (default <code>./postframe-output</code>). Until the package is published, replace <code>npx -y postframe-mcp</code> with <code>node /path/to/postframe/packages/mcp/dist/cli.js</code> after <code>npm run mcp:build</code>.
+          Tools: <code>render_post</code>, <code>render_thread</code>, <code>post_to_video</code>, <code>translate_post</code>, <code>write_caption</code>. They call this app&apos;s API, so set <code>POSTFRAME_URL</code> and <code>POSTFRAME_API_KEY</code>. Files are saved to <code>POSTFRAME_OUTPUT_DIR</code> (default <code>./postframe-output</code>). Build it once with <code>npm run mcp:build</code> and replace <code>/path/to/postframe</code> with your checkout.
         </p>
         <p className="text-sm font-medium">Claude Desktop / Cursor (claude_desktop_config.json, .cursor/mcp.json)</p>
         <Code>{MCP_DESKTOP}</Code>
         <p className="text-sm font-medium">Claude Code</p>
         <Code>{MCP_CODE}</Code>
         <p className="text-sm font-medium">Streamable HTTP</p>
-        <Code>{`POSTFRAME_API_KEY=pf_… npx postframe-mcp --http 3333   # → http://127.0.0.1:3333/mcp`}</Code>
+        <Code>{`POSTFRAME_API_KEY=pf_… node packages/mcp/dist/cli.js --http 3333   # → http://127.0.0.1:3333/mcp`}</Code>
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">No-code automation</h2>

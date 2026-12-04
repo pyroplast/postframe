@@ -10,6 +10,7 @@ import { fetchImageSafely } from "@/lib/server/safe-fetch";
 import { createAssetLoader, fontsourceSubset, iconifySvg } from "./assets";
 import { FONT_FILES, loadFontSet } from "./fonts";
 import { renderSvg, type RenderEnv, type RenderExtras, type SvgResult } from "./render-svg";
+import { dataDir } from "@/lib/server/data-dir";
 import { addPngMetadata, exportMeta, htmlSnippet, svgWithMetadata } from "./metadata";
 import type { StyleOptions } from "./options";
 
@@ -57,7 +58,7 @@ export async function emojiSvgForKey(key: string): Promise<string | undefined> {
 
 /** Disk cache for downloaded font subsets so self-hosted renders work offline after first use. */
 async function cachedFontFile(url: string): Promise<ArrayBuffer | undefined> {
-  const dir = join(process.env.DATA_DIR ?? join(ROOT, "data"), "font-cache");
+  const dir = join(dataDir(), "font-cache");
   const file = join(dir, createHash("sha1").update(url).digest("hex") + ".ttf");
   try {
     const b = await readFile(file);

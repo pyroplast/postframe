@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
   serverExternalPackages: ["@resvg/resvg-js", "better-sqlite3", "ffmpeg-static", "satori"],
+  // Never ship local runtime data (database, history files) or test output in a build.
+  outputFileTracingExcludes: {
+    "/**": ["./data/**", "./scratch/**", "./out/**", "./test-results/**"],
+  },
   outputFileTracingIncludes: {
     "/api/**": ["./public/fonts/**", "./node_modules/ffmpeg-static/**", "./drizzle/**"],
   },

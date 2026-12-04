@@ -48,6 +48,8 @@ describe("auth and rate limit", () => {
     expect(authenticate(req(null)).ok).toBe(false); // host is example.com
     expect(authenticate(req(null, undefined, { host: "localhost:3000" })).ok).toBe(true);
     expect(authenticate(req(null, undefined, { host: "localhost:3000", "x-forwarded-for": "1.2.3.4" })).ok).toBe(false);
+    expect(authenticate(req(null, undefined, { host: "localhost:3000", "x-forwarded-for": "::ffff:127.0.0.1" })).ok).toBe(true); // next start adds this
+    expect(authenticate(req(null, undefined, { host: "localhost:3000", "x-forwarded-for": "1.2.3.4, 127.0.0.1" })).ok).toBe(false);
     process.env.API_ALLOW_LOCAL_NO_AUTH = "0";
   });
 
@@ -77,6 +79,8 @@ describe("presets and style resolution", () => {
     expect(apiStyle({}).theme).toBe("dark"); // default preset
     expect(() => apiStyle({ preset: "missing" })).toThrow(/Unknown preset/);
     expect(() => apiStyle({ size: "huge" })).toThrow(/size must look like/);
+    expect(apiStyle({ size: "1080x1350" }).scale).toBe(1); // explicit size = exact pixels
+    expect(apiStyle({ size: "1080x1350", scale: 2 }).scale).toBe(2);
   });
 });
 

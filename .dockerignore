@@ -1,0 +1,16 @@
+.git
+.next
+out
+node_modules
+packages/*/node_modules
+packages/*/dist
+data
+scratch
+test-results
+playwright-report
+public/wasm
+public/vendor
+.env
+.env.*
+!.env.example
+*.log
