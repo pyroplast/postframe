@@ -1,4 +1,6 @@
-export const MEDIA_HOSTS = ["pbs.twimg.com", "video.twimg.com", "abs.twimg.com", "ton.twimg.com", "abs-0.twimg.com"];
+import { MEDIA_HOSTS } from "@/lib/render/media-hosts";
+
+export { MEDIA_HOSTS };
 
 export function isAllowedMediaUrl(raw: string): URL | null {
   try {
