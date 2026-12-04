@@ -4,7 +4,7 @@ import type { Post } from "@/lib/post/types";
 import type { StyleOptions } from "./options";
 import type { RenderExtras, SvgResult } from "./render-svg";
 import type { WorkerRequest, WorkerResponse } from "./render.worker";
-import { addJpegComment, addPngMetadata, exportMeta, htmlSnippet, svgWithMetadata } from "./metadata";
+import { addJpegComment, addPngMetadata, exportMeta, htmlSnippet, svgWithMetadata, type ExportMeta } from "./metadata";
 
 let worker: Worker | undefined;
 let seq = 0;
@@ -38,9 +38,9 @@ export async function renderPreview(post: Post, style: StyleOptions, extras?: Re
   return { svg: r.svg, width: r.width, height: r.height };
 }
 
-export async function renderPngBytes(post: Post, style: StyleOptions, extras?: RenderExtras): Promise<{ png: Uint8Array; svg: SvgResult }> {
+export async function renderPngBytes(post: Post, style: StyleOptions, extras?: RenderExtras, meta: ExportMeta = exportMeta(post)): Promise<{ png: Uint8Array; svg: SvgResult }> {
   const r = await call({ kind: "png", post, style, extras });
-  return { png: addPngMetadata(r.png!, exportMeta(post)), svg: { svg: r.svg, width: r.width, height: r.height } };
+  return { png: addPngMetadata(r.png!, meta), svg: { svg: r.svg, width: r.width, height: r.height } };
 }
 
 export type ExportFormat = "png" | "jpeg" | "webp" | "svg" | "html";

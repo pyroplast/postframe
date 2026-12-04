@@ -38,3 +38,14 @@ One line per non-obvious decision, newest last.
 - Cost is estimated from `lib/ai/prices.ts` by longest model-id prefix; unknown and local models show tokens only.
 - The e2e test uses a stub OpenAI-compatible HTTP server (`tests/helpers/stub-openai.ts`) instead of a real model so it runs offline and deterministically.
 - Streaming errors are captured from `streamText`'s `onError` and rethrown so users see the provider's message, not "No output generated".
+
+## Phase 4 (threads, carousels, bulk)
+
+- Thread composition (`lib/thread/compose.ts`) and packaging (`lib/thread/package.ts`: pdf-lib, JSZip, a small concurrency queue) are plain TypeScript, shared by the browser and, later, the REST API.
+- Default carousel plan is one post per slide; the fit-to-slide renderer shrinks long posts instead of splitting them. AI planning can split or merge posts.
+- When an AI plan splits a post, media stay on its first piece and quotes/link cards on its last; entities in planned text are re-detected.
+- Carousels need a fixed size, so an "auto" style becomes Instagram portrait (1080×1350) for carousel and PDF exports; the tall image always uses auto height.
+- PDF pages are sized from the slide (1 CSS px = 0.75 pt) and embed the PNG; title, author, subject and keywords carry the source link.
+- The end card is titled "In short" with the summary below; the cover uses the thread's first author line.
+- Bulk renders in the browser (3 at a time) so it works in the static demo too, and includes `SOURCES.txt` and `FAILED.txt` in the ZIP.
+- Thread, bulk and editor share one style through `pf:style` (`useSharedStyle`).
