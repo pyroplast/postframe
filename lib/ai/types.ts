@@ -12,6 +12,8 @@ export interface ModelConnector {
   /** Extra headers for gateways. */
   headers?: Record<string, string>;
   capabilities: { vision: boolean; json: boolean };
+  /** Speech-to-text model for video subtitles (OpenAI, Groq, OpenAI-compatible). Gemini uses `model`. */
+  transcriptionModel?: string;
   /** Where requests are sent from. "auto" picks browser-direct when the provider allows it. */
   callFrom?: "auto" | "browser" | "relay";
   /** "server" connectors come from .env and are read-only in the UI. */

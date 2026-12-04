@@ -46,6 +46,11 @@ export async function startStubOpenAI(port = 0): Promise<StubServer> {
       res.writeHead(200, { ...cors, "content-type": "application/json" });
       return res.end(JSON.stringify({ object: "list", data: [{ id: "stub-small" }, { id: "stub-large" }] }));
     }
+    if (req.url?.endsWith("/audio/transcriptions")) {
+      for await (const _ of req) void _;
+      res.writeHead(200, { ...cors, "content-type": "application/json" });
+      return res.end(JSON.stringify({ text: "Hello there. Second part.", duration: 4, segments: [{ start: 0.2, end: 1.8, text: " Hello there." }, { start: 2, end: 3.6, text: " Second part." }] }));
+    }
     if (!req.url?.endsWith("/chat/completions")) return res.writeHead(404, cors).end();
     let raw = "";
     for await (const c of req) raw += c;

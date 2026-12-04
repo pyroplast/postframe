@@ -41,7 +41,7 @@ export function ConnectorForm({ initial, existingIds, onSave, onCancel }: { init
   const [test, setTest] = useState<TestResult | null>(null);
   const [error, setError] = useState<string>();
   const set = (p: Partial<ModelConnector>) => setC((x) => ({ ...x, ...p }));
-  const full = (): ModelConnector => ({ ...c, id: c.id.trim(), model: c.model.trim(), baseUrl: c.baseUrl?.trim() || undefined, apiKey: c.apiKey?.trim() || undefined, headers: textToHeaders(headersText), origin: "browser" });
+  const full = (): ModelConnector => ({ ...c, id: c.id.trim(), model: c.model.trim(), transcriptionModel: c.transcriptionModel?.trim() || undefined, baseUrl: c.baseUrl?.trim() || undefined, apiKey: c.apiKey?.trim() || undefined, headers: textToHeaders(headersText), origin: "browser" });
   const nameTaken = !!c.id.trim() && c.id.trim() !== initial?.id && existingIds.includes(c.id.trim());
   const relayInStatic = IS_STATIC && !callsFromBrowser(full());
 
@@ -121,6 +121,11 @@ export function ConnectorForm({ initial, existingIds, onSave, onCancel }: { init
       <Field label={PROVIDERS[c.provider].keyRequired ? "API key" : "API key (optional for local endpoints)"} hint={`Get one at ${PROVIDERS[c.provider].docs}`}>
         <input type="password" className={inputCls} value={c.apiKey ?? ""} onChange={(e) => set({ apiKey: e.target.value })} autoComplete="off" name="connector-key" />
       </Field>
+      {c.provider === "openai" || c.provider === "groq" || c.provider === "openai-compatible" ? (
+        <Field label="Transcription model (optional, for video subtitles)" hint={c.provider === "openai-compatible" ? "Only if this server has an /audio/transcriptions endpoint (e.g. a local Whisper server)." : c.provider === "openai" ? "Default: whisper-1" : "Default: whisper-large-v3-turbo"}>
+          <input className={inputCls} value={c.transcriptionModel ?? ""} onChange={(e) => set({ transcriptionModel: e.target.value || undefined })} name="connector-stt" />
+        </Field>
+      ) : null}
       <Field label="Extra headers (one per line, Name: value)">
         <textarea className={`${inputCls} h-16 py-1.5 font-mono text-xs`} value={headersText} onChange={(e) => setHeadersText(e.target.value)} placeholder="api-key: …" />
       </Field>

@@ -21,6 +21,11 @@ export interface CardProps {
   heightOverride?: number;
   /** Optional title/summary slides. */
   titleSlide?: { title: string; subtitle?: string };
+  /**
+   * Typewriter frames: only the first N code points of the main post's text are
+   * visible; the rest is laid out but transparent, so the card never jumps.
+   */
+  reveal?: number;
 }
 
 type Colors = ReturnType<typeof themeColors>;
@@ -91,8 +96,23 @@ export function textSegments(text: string, entities: PostEntity[]): { text: stri
   return out;
 }
 
+/** Splits segments at a code-point index; everything after it is marked hidden. */
+export function revealSegments(segs: { text: string; entity?: PostEntity }[], reveal?: number): { text: string; entity?: PostEntity; hidden?: boolean }[] {
+  if (reveal == null) return segs;
+  const out: { text: string; entity?: PostEntity; hidden?: boolean }[] = [];
+  let pos = 0;
+  for (const seg of segs) {
+    const cps = Array.from(seg.text);
+    const cut = Math.max(0, Math.min(cps.length, reveal - pos));
+    if (cut > 0) out.push({ ...seg, text: cps.slice(0, cut).join("") });
+    if (cut < cps.length) out.push({ ...seg, text: cps.slice(cut).join(""), hidden: true });
+    pos += cps.length;
+  }
+  return out;
+}
+
 function RichText({ post, size, color, accent, align, lineHeight = 1.4, weight = 400 }: {
-  post: Pick<Post, "text" | "entities">;
+  post: Pick<Post, "text" | "entities"> & { reveal?: number };
   size: number;
   color: string;
   accent: string;
@@ -101,7 +121,7 @@ function RichText({ post, size, color, accent, align, lineHeight = 1.4, weight =
   weight?: number;
 }) {
   const rtl = isRtl(post.text);
-  const segs = textSegments(post.text, post.entities);
+  const segs = revealSegments(textSegments(post.text, post.entities), post.reveal);
   return (
     <div
       style={{
@@ -116,7 +136,7 @@ function RichText({ post, size, color, accent, align, lineHeight = 1.4, weight =
         direction: rtl ? "rtl" : "ltr",
       }}
     >
-      {segs.map((s, i) => (s.entity ? <span key={i} style={{ color: accent }}>{s.text}</span> : s.text))}
+      {segs.map((s, i) => (s.hidden ? <span key={i} style={{ color: "transparent" }}>{s.text}</span> : s.entity ? <span key={i} style={{ color: accent }}>{s.text}</span> : s.text))}
     </div>
   );
 }
@@ -408,7 +428,7 @@ const SHADOWS = {
   strong: "0 24px 60px rgba(15, 23, 42, 0.38)",
 } as const;
 
-export function PostCard({ post, style: s, slide, extraPosts, heightOverride, titleSlide }: CardProps) {
+export function PostCard({ post, style: s, slide, extraPosts, heightOverride, titleSlide, reveal }: CardProps) {
   const colors = themeColors(s);
   const size = canvasSize(s);
   const width = size.width;
@@ -418,7 +438,7 @@ export function PostCard({ post, style: s, slide, extraPosts, heightOverride, ti
   const fixed = height > 0;
   const corner = s.branding.logoPosition;
   const logo = s.branding.logoUrl;
-  const posts = [post, ...(extraPosts ?? [])];
+  const posts = [reveal != null ? { ...post, reveal } : post, ...(extraPosts ?? [])];
 
   return (
     <div
@@ -518,4 +538,43 @@ function luminance(hex: string): number {
   const g = (n >> 8) & 255;
   const b = n & 255;
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+}
+
+/** Background only (video backdrops). */
+export function BackgroundFrame({ style: s, width, height }: { style: StyleOptions; width: number; height: number }) {
+  return (
+    <div style={{ display: "flex", position: "relative", width, height, ...backgroundStyle(s) }}>
+      {s.background.type === "image" && s.background.imageUrl ? <img alt="" src={s.background.imageUrl} width={width} height={height} style={{ position: "absolute", left: 0, top: 0, width, height, objectFit: "cover" }} /> : null}
+      {s.background.type === "image" && s.background.overlay > 0 ? <div style={{ display: "flex", position: "absolute", left: 0, top: 0, width, height, backgroundColor: `rgba(0,0,0,${s.background.overlay})` }} /> : null}
+    </div>
+  );
+}
+
+/** A subtitle line on a transparent full frame, placed in the lower part of the video. */
+export function CaptionFrame({ text, width, height, bottom }: { text: string; width: number; height: number; bottom: number }) {
+  const rtl = isRtl(text);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", width, height, paddingBottom: bottom, boxSizing: "border-box", fontFamily: FONT }}>
+      {text ? (
+        <div
+          style={{
+            display: "block",
+            maxWidth: width * 0.86,
+            padding: "14px 26px",
+            borderRadius: 18,
+            backgroundColor: "rgba(10,12,20,0.78)",
+            color: "#ffffff",
+            fontSize: Math.round(width / 22),
+            fontWeight: 600,
+            lineHeight: 1.3,
+            textAlign: "center",
+            whiteSpace: "pre-wrap",
+            direction: rtl ? "rtl" : "ltr",
+          }}
+        >
+          {text}
+        </div>
+      ) : null}
+    </div>
+  );
 }

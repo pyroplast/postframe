@@ -1,7 +1,7 @@
 import satori, { type Font } from "satori";
 import { createElement } from "react";
 import type { Post } from "@/lib/post/types";
-import { PostCard, type CardProps } from "@/components/card/post-card";
+import { BackgroundFrame, CaptionFrame, PostCard, type CardProps } from "@/components/card/post-card";
 import { canvasSize, type StyleOptions } from "./options";
 
 export interface RenderEnv {
@@ -99,4 +99,20 @@ export async function renderSvg(post: Post, style: StyleOptions, env: RenderEnv,
     s = { ...s, fontScale: Math.max(0.35, s.fontScale * factor) };
   }
   return { svg: await draw(s, height), width, height };
+}
+
+/** Renders only the style's background at a given size (video backdrops). */
+export async function renderBackgroundSvg(style: StyleOptions, width: number, height: number, env: RenderEnv): Promise<SvgResult> {
+  const bg = style.background.type === "image" && style.background.imageUrl ? await env.resolveImage(style.background.imageUrl).catch(() => undefined) : undefined;
+  const s = { ...style, background: { ...style.background, imageUrl: bg } };
+  const fonts = await env.fonts();
+  const svg = await satori(createElement(BackgroundFrame, { style: s, width, height }), { fonts, width, height });
+  return { svg, width, height };
+}
+
+/** Renders a subtitle line on a transparent frame (empty text gives an empty frame). */
+export async function renderCaptionSvg(text: string, width: number, height: number, env: RenderEnv): Promise<SvgResult> {
+  const fonts = await env.fonts();
+  const svg = await satori(createElement(CaptionFrame, { text, width, height, bottom: Math.round(height * 0.12) }), { fonts, width, height, loadAdditionalAsset: env.loadAdditionalAsset });
+  return { svg, width, height };
 }

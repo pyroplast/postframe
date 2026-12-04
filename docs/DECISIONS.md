@@ -49,3 +49,17 @@ One line per non-obvious decision, newest last.
 - The end card is titled "In short" with the summary below; the cover uses the thread's first author line.
 - Bulk renders in the browser (3 at a time) so it works in the static demo too, and includes `SOURCES.txt` and `FAILED.txt` in the ZIP.
 - Thread, bulk and editor share one style through `pf:style` (`useSharedStyle`).
+
+## Phase 5 (video)
+
+- Videos are composed by ffmpeg filter graphs from a few rendered PNGs (background, transparent card, subtitle frames), not by rendering every frame: fast on the server and feasible in ffmpeg.wasm.
+- The ffmpeg arguments are built by one pure function (`lib/video/plan.ts`) and run either by native ffmpeg in a temp dir or by ffmpeg.wasm, so both paths produce the same video.
+- Typewriter uses up to 36 card states fed through the concat demuxer; hidden text is laid out but transparent (`reveal`), so the card never jumps or re-wraps.
+- Subtitles are rendered by satori (same fonts, emoji, RTL and CJK as the cards) into one image track via the concat demuxer, instead of libass, so they look identical everywhere.
+- Zoom scales the background per frame (`scale … eval=frame` + crop); drift pans a 1.3× background along an ellipse.
+- With an embedded post video, the card is drawn without media at natural height and the video is placed under it, scaled to the card width; the post's audio is kept and mixed with music (`amix`, no normalization).
+- Transcription: OpenAI/Groq/OpenAI-compatible use `/audio/transcriptions` (verbose_json segments); Gemini returns SRT from an audio file part; other providers ask for an `.srt` upload. A per-connector `transcriptionModel` and a "Transcription" task assignment choose the model.
+- `/api/ai/transcribe` is a stateless relay like `/api/ai`; `/api/video/audio` extracts a 16 kHz mono MP3 from an allowlisted X video for transcription.
+- ffmpeg.wasm's ESM wrapper is copied to `public/vendor/ffmpeg` on install and imported at runtime, because Turbopack can't bundle its dynamic worker URL; the core (≈30 MB) comes from jsDelivr.
+- The static demo downloads post videos directly from video.twimg.com, which sends CORS headers.
+- The Phase 5 test renders a 5 s fixture video and checks it with `ffprobe-static` (codec, 1080×1920, duration) and a full decode.

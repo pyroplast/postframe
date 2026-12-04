@@ -21,7 +21,7 @@ function getWorker(): Worker {
   return worker;
 }
 
-type Req = Omit<WorkerRequest, "id">;
+type Req = WorkerRequest extends infer T ? (T extends unknown ? Omit<T, "id"> : never) : never;
 
 function call(req: Req): Promise<WorkerResponse & { ok: true }> {
   const id = ++seq;
@@ -41,6 +41,14 @@ export async function renderPreview(post: Post, style: StyleOptions, extras?: Re
 export async function renderPngBytes(post: Post, style: StyleOptions, extras?: RenderExtras, meta: ExportMeta = exportMeta(post)): Promise<{ png: Uint8Array; svg: SvgResult }> {
   const r = await call({ kind: "png", post, style, extras });
   return { png: addPngMetadata(r.png!, meta), svg: { svg: r.svg, width: r.width, height: r.height } };
+}
+
+/** Video frames: style background only, and subtitle captions on transparent frames. */
+export async function renderBackgroundPng(style: StyleOptions, width: number, height: number): Promise<Uint8Array> {
+  return (await call({ kind: "background", style, width, height })).png!;
+}
+export async function renderCaptionPng(text: string, width: number, height: number): Promise<Uint8Array> {
+  return (await call({ kind: "caption", text, width, height })).png!;
 }
 
 export type ExportFormat = "png" | "jpeg" | "webp" | "svg" | "html";

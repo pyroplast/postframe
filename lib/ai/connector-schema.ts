@@ -8,6 +8,7 @@ export const connectorSchema = z.object({
   apiKey: z.string().max(500).optional(),
   headers: z.record(z.string(), z.string().max(2000)).optional(),
   capabilities: z.object({ vision: z.boolean(), json: z.boolean() }).default({ vision: false, json: true }),
+  transcriptionModel: z.string().max(200).optional(),
   callFrom: z.enum(["auto", "browser", "relay"]).optional(),
   origin: z.enum(["browser", "server"]).optional(),
 });
