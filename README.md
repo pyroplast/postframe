@@ -13,7 +13,17 @@ Open-source, self-hosted tool that turns public X posts into images, carousels, 
 - Export PNG, JPEG, WebP, SVG, a self-contained HTML snippet, or copy to clipboard. Files are named `postframe_<handle>_<id>.<ext>` and carry a link to the original post in their metadata.
 - Presets: save, set a default, import/export JSON.
 - Long text, RTL (Arabic, Hebrew), color emoji and CJK render correctly.
+- **Bring your own model** (Settings → Models): connectors for Anthropic (Claude), OpenAI, Google Gemini, OpenRouter, Mistral, Groq and any OpenAI-compatible endpoint (Ollama, LM Studio, vLLM, LiteLLM, Azure OpenAI). Add, edit, delete, fetch the model list, and test (shows latency, the reply and token cost). Pick a default connector and, optionally, one per task.
+- AI tasks in the editor: translate (mentions, hashtags and links are protected; optional "Translated from …" label), three captions for Instagram/TikTok/LinkedIn with tone and hashtags, alt text (uses the exported image when the model supports vision; embedded in file metadata), and a style suggestion (validated JSON, retried when invalid). Carousel planning and hook/summary are available to the thread and video tools. Each run shows tokens, time and estimated cost (prices live in `lib/ai/prices.ts`).
+- Without a connector, AI buttons say "Connect a model in Settings". Nothing in PostFrame calls a hosted model on its own.
 - Internal endpoints: `GET /api/post?url=…`, `GET /api/thread?url=…`, `GET /api/media?url=…` (allowlisted X media proxy), `POST /api/render`.
+
+## Your keys
+
+- **Browser only (default).** Keys are encrypted in your browser with a passphrase (AES-GCM, key derived with PBKDF2-SHA256) and decrypted only in memory. Anthropic, OpenAI, Gemini, OpenRouter and local endpoints are called straight from the browser. Mistral and Groq block browser calls, so their requests go through `/api/ai`, a stateless relay that uses the key for that one request and never stores or logs it.
+- **Server (single-user self-hosting).** Put keys in `.env` (see `.env.example`). They show up as read-only "server" connectors, are used by the API/MCP, and never reach the browser.
+
+Local models: start Ollama with `OLLAMA_ORIGINS=*` (or your PostFrame origin) so the browser may call it, then add a connector with base URL `http://localhost:11434/v1`.
 
 ## Quick start
 
@@ -26,5 +36,7 @@ npm run dev
 
 ```bash
 npm test          # unit tests, offline (recorded fixtures)
-npm run test:e2e  # Playwright
+npm run test:e2e  # Playwright (uses a stub OpenAI-compatible server for AI tasks)
 ```
+
+Live provider tests run only when the key is in your environment, e.g. `ANTHROPIC_API_KEY=… npm test -- ai.live`.

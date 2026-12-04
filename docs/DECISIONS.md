@@ -24,3 +24,17 @@ One line per non-obvious decision, newest last.
 - Unsplash search runs directly from the browser with the user's own access key (Unsplash allows CORS) and reports downloads per their API guidelines.
 - `@next/next/no-img-element` is off: previews and card images are data:/blob: URLs that next/image can't optimize.
 - Verified badges are an original design (rotated rounded square + circle with check) in blue, gold and grey.
+
+## Phase 3 (BYOM AI)
+
+- AI calls use the Vercel AI SDK (`ai` v7 + `@ai-sdk/*` providers); one `ModelConnector` shape covers every provider, with `createOpenAICompatible` for Ollama/LM Studio/vLLM/LiteLLM/Azure.
+- Browser-direct calls are used where the provider allows CORS (Anthropic via its `anthropic-dangerous-direct-browser-access` header, OpenAI, Gemini, OpenRouter, local endpoints); Mistral and Groq go through the stateless relay.
+- The vault uses PBKDF2-SHA256 with 310 000 iterations and AES-GCM; the connector list without keys is kept in plain localStorage so the UI can show connectors while locked.
+- Vault unlock lasts for the page's lifetime (memory only); a reload asks for the passphrase again when a key is needed.
+- Server connectors from `.env` get ids `server:<provider>` and are referenced by id, so their keys never leave the server.
+- Entities are replaced by ⟦n⟧ tokens before translation and restored afterwards; output missing or duplicating a token counts as invalid and is retried with feedback (max 3 attempts).
+- Every task asks for JSON and is validated with Zod; invalid output is retried with the validation error appended, independently of transport retries (`maxRetries: 2`).
+- Alt text sends a ×1 PNG of the current card only when the connector is marked vision-capable; otherwise it describes from text and media metadata.
+- Cost is estimated from `lib/ai/prices.ts` by longest model-id prefix; unknown and local models show tokens only.
+- The e2e test uses a stub OpenAI-compatible HTTP server (`tests/helpers/stub-openai.ts`) instead of a real model so it runs offline and deterministically.
+- Streaming errors are captured from `streamText`'s `onError` and rethrown so users see the provider's message, not "No output generated".

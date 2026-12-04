@@ -3,6 +3,7 @@ import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ServiceWorkerRegister } from "./sw-register";
+import { VaultGate } from "./vault-gate";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -11,6 +12,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         {children}
         <Toaster position="bottom-center" richColors />
         <ServiceWorkerRegister />
+        <VaultGate />
       </TooltipProvider>
     </ThemeProvider>
   );
