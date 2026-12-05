@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   pageExtensions: isStatic ? ["tsx"] : ["tsx", "ts"],
   output: isStatic ? "export" : process.env.POSTFRAME_STANDALONE === "1" ? "standalone" : undefined,
   basePath: basePath || undefined,
+  // The static build drops route.ts files, so their RouteContext types are never generated
+  // and tsc would fail on them. `npm run typecheck` (CI) checks the full app instead.
+  typescript: { ignoreBuildErrors: isStatic },
   images: { unoptimized: true },
   env: {
     NEXT_PUBLIC_POSTFRAME_STATIC: isStatic ? "1" : "0",

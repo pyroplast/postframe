@@ -93,3 +93,4 @@ One line per non-obvious decision, newest last.
 - On Vercel the data folder defaults to `/tmp/postframe` (the only writable path); documented as non-durable.
 - Responsive checks run every page in both Playwright projects (390 px and 1440 px) and fail on any horizontal overflow.
 - The README links point to `pyroplast/postframe`, the repository's home on GitHub.
+- `npm run typecheck` runs `next typegen` first because the global route types live in git-ignored `.next/`; the static build skips its own type check since it drops route.ts files.
