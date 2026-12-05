@@ -1,6 +1,6 @@
 # X launch post
 
-Attach `how-it-works.png` (1600×900) to the first post.
+Attach `how-it-works.mp4` (77 s walkthrough, 1600×900) to the first post, or `how-it-works.png` for a still image.
 
 ## Post (269 / 280)
 
