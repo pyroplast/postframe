@@ -4,9 +4,9 @@ Open-source, self-hosted tool that turns public X posts into images, carousels, 
 
 ![PostFrame editor](docs/images/editor-desktop.png)
 
-**Try it:** static demo at `https://OWNER.github.io/postframe/` (published by [the Pages workflow](.github/workflows/pages.yml); replace `OWNER` with the GitHub account you push this repo to). The demo runs entirely in your browser; see [what the demo can't do](#static-demo).
+**Try it:** static demo at <https://pyroplast.github.io/postframe/> (published by [the Pages workflow](.github/workflows/pages.yml)). The demo runs entirely in your browser; see [what the demo can't do](#static-demo).
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FOWNER%2Fpostframe&env=API_RATE_LIMIT_PER_MINUTE&envDescription=Every%20variable%20is%20optional%3B%20see%20.env.example)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpyroplast%2Fpostframe&env=API_RATE_LIMIT_PER_MINUTE&envDescription=Every%20variable%20is%20optional%3B%20see%20.env.example)
 
 <img src="docs/images/editor-mobile.png" alt="PostFrame on a phone" width="260" align="right">
 
@@ -45,7 +45,7 @@ Open-source, self-hosted tool that turns public X posts into images, carousels, 
 **Docker** (app, ffmpeg and a data volume):
 
 ```bash
-git clone https://github.com/OWNER/postframe.git && cd postframe
+git clone https://github.com/pyroplast/postframe.git && cd postframe
 cp .env.example .env   # optional: add server keys, rate limit, S3…
 docker compose up --build
 ```
@@ -63,7 +63,7 @@ POSTFRAME_STANDALONE=1 npm run build && node .next/standalone/server.js
 
 (For the standalone server, copy `.next/static` and `public` next to `server.js`, as the Dockerfile does.)
 
-**Vercel:** use the button above (after pushing the repo and replacing `OWNER`). The app is set up for it (traced fonts, `ffmpeg-static`, migrations), but this deploy path hasn't been tested end to end. Functions can only write to `/tmp`, so the SQLite database (API keys, History) resets when an instance is recycled; set the `S3_*` variables to keep rendered files. Use Docker if you need durable API keys and History.
+**Vercel:** use the button above. The app is set up for it (traced fonts, `ffmpeg-static`, migrations), but this deploy path hasn't been tested end to end. Functions can only write to `/tmp`, so the SQLite database (API keys, History) resets when an instance is recycled; set the `S3_*` variables to keep rendered files. Use Docker if you need durable API keys and History.
 
 ## Connect a model
 

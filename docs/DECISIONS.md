@@ -92,4 +92,4 @@ One line per non-obvious decision, newest last.
 - Pages deploys through the official `actions/deploy-pages` flow, with the base path taken from `actions/configure-pages`, so it works for project pages and custom domains.
 - On Vercel the data folder defaults to `/tmp/postframe` (the only writable path); documented as non-durable.
 - Responsive checks run every page in both Playwright projects (390 px and 1440 px) and fail on any horizontal overflow.
-- The README's demo link and Deploy button use an `OWNER` placeholder because the repository isn't on GitHub yet.
+- The README links point to `pyroplast/postframe`, the repository's home on GitHub.
